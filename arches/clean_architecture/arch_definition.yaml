@@ -2,15 +2,15 @@
 #
 # この定義ファイルが utakata feature add / feature init が生成する
 # ディレクトリ構造と命名規則を決定する。
-# generate_feature.sh の mkdir -p 一覧に相当する。
+# utakata apply / feature add が生成するディレクトリ構造の正である。
 #
 # 新しいアーキテクチャを追加する際は、
 # templates/architectures/{arch_id}/arch_definition.yaml を追加するだけでよい。
 
 id: clean_architecture
 displayName: "Clean Architecture (4-layer)"
-# プロジェクト内の対応ガイドへのパス（utakata validate が違反時に案内する）
-guides_path: "AI/architecture/guides"
+# プロジェクト内の対応ガイドへのパス（utakata check が違反時に案内する）
+guides_path: "principles"
 
 # コアモジュールの追跡定義 (動的生成用)
 core_modules:
@@ -210,7 +210,7 @@ guides:
     layer_path: "1_domain/1_entities"
     apply_to: "lib/features/**/1_domain/1_entities/**"
     naming_pattern: "{対象名}_entity.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/1_domain/1_entities/GUIDE.md"
+    detail_content_path: "layers/features/1_domain/1_entities/GUIDE.md"
     do_list:
       - "ビジネスオブジェクトの定義: アプリケーションで扱う中核的なデータ構造"
       - "ビジネスルールの実装: ドメイン固有のバリデーションやビジネスロジック"
@@ -237,7 +237,7 @@ guides:
     layer_path: "1_domain/2_repositories"
     apply_to: "lib/features/**/1_domain/2_repositories/**"
     naming_pattern: "{対象名}_repository.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/1_domain/2_repositories/GUIDE.md"
+    detail_content_path: "layers/features/1_domain/2_repositories/GUIDE.md"
     do_list:
       - "データアクセスの抽象化: データの永続化や取得に関するインターフェースの定義"
       - "ドメイン境界の保護: 外部のデータソース仕様がドメインモデルに影響しないように隠蔽"
@@ -259,7 +259,7 @@ guides:
     layer_path: "1_domain/3_usecases"
     apply_to: "lib/features/**/1_domain/3_usecases/**"
     naming_pattern: "{動詞}_{対象名}_usecase.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/1_domain/3_usecases/GUIDE.md"
+    detail_content_path: "layers/features/1_domain/3_usecases/GUIDE.md"
     do_list:
       - "ビジネスユースケースの表現: ユーザーアクションに対するアプリケーション独自のビジネスロジックを実装"
       - "リポジトリ・サービスの協調: 複数のリポジトリインターフェースを組み合わせて処理を調整"
@@ -279,7 +279,7 @@ guides:
     layer_path: "1_domain/exceptions"
     apply_to: "lib/features/**/1_domain/exceptions/**"
     naming_pattern: "{対象名}_exceptions.dart または domain_exceptions.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/1_domain/exceptions/GUIDE.md"
+    detail_content_path: "layers/features/1_domain/exceptions/GUIDE.md"
     do_list:
       - "ドメイン固有エラーの定義: ビジネスロジックで発生する特定の異常系（例: UserNotFoundException）"
       - "不変かつ明確な構造: 例外の発生理由やユーザー向けのメッセージをカプセル化"
@@ -294,7 +294,7 @@ guides:
     layer_path: "2_infrastructure/1_models"
     apply_to: "lib/features/**/2_infrastructure/1_models/**"
     naming_pattern: "{対象名}_model.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/1_models/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/1_models/GUIDE.md"
     do_list:
       - "外部データのマッピング: JSONやDBレコードと、ドメインエンティティの相互変換を担当"
       - "シリアライズ処理: fromJson / toJson 等のシリアライザ定義"
@@ -311,7 +311,7 @@ guides:
     layer_path: "2_infrastructure/2_data_sources/1_local"
     apply_to: "lib/features/**/2_infrastructure/2_data_sources/1_local/**"
     naming_pattern: "{対象名}_local_data_source.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/2_data_sources/1_local/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/2_data_sources/1_local/GUIDE.md"
     do_list:
       - "ローカル永続化アクセス: SQLite, SharedPreferences などのローカルストレージからの生データ取得・保存"
     dont_list:
@@ -327,7 +327,7 @@ guides:
     layer_path: "2_infrastructure/2_data_sources/1_local/exceptions"
     apply_to: "lib/features/**/2_infrastructure/2_data_sources/1_local/exceptions/**"
     naming_pattern: "{対象名}_local_exceptions.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/2_data_sources/1_local/exceptions/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/2_data_sources/1_local/exceptions/GUIDE.md"
     do_list:
       - "ローカルデータソース固有エラーの定義: SQLクエリ失敗やキャッシュ消失エラーなど"
     dont_list:
@@ -341,7 +341,7 @@ guides:
     layer_path: "2_infrastructure/2_data_sources/2_remote"
     apply_to: "lib/features/**/2_infrastructure/2_data_sources/2_remote/**"
     naming_pattern: "{対象名}_remote_data_source.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/2_data_sources/2_remote/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/2_data_sources/2_remote/GUIDE.md"
     do_list:
       - "外部API通信: REST API, GraphQL などのリモートサーバーとの生の通信処理"
     dont_list:
@@ -357,7 +357,7 @@ guides:
     layer_path: "2_infrastructure/2_data_sources/2_remote/exceptions"
     apply_to: "lib/features/**/2_infrastructure/2_data_sources/2_remote/exceptions/**"
     naming_pattern: "{対象名}_remote_exceptions.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/2_data_sources/2_remote/exceptions/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/2_data_sources/2_remote/exceptions/GUIDE.md"
     do_list:
       - "リモートデータソース固有エラーの定義: APIタイムアウト、500内部サーバーエラーなど"
     dont_list:
@@ -371,7 +371,7 @@ guides:
     layer_path: "2_infrastructure/3_repositories"
     apply_to: "lib/features/**/2_infrastructure/3_repositories/**"
     naming_pattern: "{対象名}_repository_impl.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/2_infrastructure/3_repositories/GUIDE.md"
+    detail_content_path: "layers/features/2_infrastructure/3_repositories/GUIDE.md"
     do_list:
       - "抽象インターフェースの実装: Domain層のRepositoryインターフェースを具象化"
       - "データソースの調整: ローカルとリモートのデータソースを適切に使い分ける"
@@ -392,7 +392,7 @@ guides:
     layer_path: "3_application/1_states"
     apply_to: "lib/features/**/3_application/1_states/**"
     naming_pattern: "{対象名}_state.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/3_application/1_states/GUIDE.md"
+    detail_content_path: "layers/features/3_application/1_states/GUIDE.md"
     do_list:
       - "UI状態の定義: ローディング、成功、失敗など、プレゼンテーション層が描画するための不変状態オブジェクト"
     dont_list:
@@ -408,7 +408,7 @@ guides:
     layer_path: "3_application/2_providers"
     apply_to: "lib/features/**/3_application/2_providers/**"
     naming_pattern: "{対象名}_providers.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/3_application/2_providers/GUIDE.md"
+    detail_content_path: "layers/features/3_application/2_providers/GUIDE.md"
     do_list:
       - "DI定義: ユースケース、リポジトリ、コントローラーなどの依存注入設定を Riverpod の Provider を用いて定義"
     dont_list:
@@ -424,7 +424,7 @@ guides:
     layer_path: "3_application/3_notifiers"
     apply_to: "lib/features/**/3_application/3_notifiers/**"
     naming_pattern: "{対象名}_notifier.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/3_application/3_notifiers/GUIDE.md"
+    detail_content_path: "layers/features/3_application/3_notifiers/GUIDE.md"
     do_list:
       - "UI状態変更ロジックの管理: ユーザーイベントを受け取り、ユースケースを呼び出して状態 (State) を更新する"
     dont_list:
@@ -441,7 +441,7 @@ guides:
     layer_path: "4_presentation/1_widgets/1_atoms"
     apply_to: "lib/features/**/4_presentation/1_widgets/1_atoms/**"
     naming_pattern: "{対象名}_atom.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/4_presentation/1_widgets/1_atoms/GUIDE.md"
+    detail_content_path: "layers/features/4_presentation/1_widgets/1_atoms/GUIDE.md"
     do_list:
       - "最小 UI 部品の定義: テキスト、ボタン、アイコンなどのこれ以上分割できない末端 UI コンポーネント"
     dont_list:
@@ -457,7 +457,7 @@ guides:
     layer_path: "4_presentation/1_widgets/2_molecules"
     apply_to: "lib/features/**/4_presentation/1_widgets/2_molecules/**"
     naming_pattern: "{対象名}_molecule.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/4_presentation/1_widgets/2_molecules/GUIDE.md"
+    detail_content_path: "layers/features/4_presentation/1_widgets/2_molecules/GUIDE.md"
     do_list:
       - "UI 部品の組み合わせ: 複数のアトムを組み合わせた、特定のコンテキストを持たない中型 UI コンポーネント（例: 検索バー）"
     dont_list:
@@ -473,7 +473,7 @@ guides:
     layer_path: "4_presentation/1_widgets/3_organisms"
     apply_to: "lib/features/**/4_presentation/1_widgets/3_organisms/**"
     naming_pattern: "{対象名}_organism.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/4_presentation/1_widgets/3_organisms/GUIDE.md"
+    detail_content_path: "layers/features/4_presentation/1_widgets/3_organisms/GUIDE.md"
     do_list:
       - "自己完結する UI ブロックの定義: アトムやモレキュールを組み合わせ、特定のドメインコンテキストを持つ大型 UI コンポーネント（例: ユーザープロフィールカード）"
       - "ドメインエンティティへの依存: レンダリングのためにエンティティ型を引数として受け取ることが可能"
@@ -491,7 +491,7 @@ guides:
     layer_path: "4_presentation/2_pages"
     apply_to: "lib/features/**/4_presentation/2_pages/**"
     naming_pattern: "{対象名}_page.dart"
-    detail_content_path: "architectures/clean_architecture/AI/architecture/features/4_presentation/2_pages/GUIDE.md"
+    detail_content_path: "layers/features/4_presentation/2_pages/GUIDE.md"
     do_list:
       - "完全な画面レイアウトの構築: オーガニズムやモレキュールを配置して一つの画面を定義する"
       - "状態の監視とイベントディスパッチ: ConsumerWidget 等を用いてノティファイアの状態を監視（watch）し、ユーザーアクションをトリガーする"

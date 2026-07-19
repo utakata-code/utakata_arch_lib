@@ -1,0 +1,38 @@
+# アーキテクチャ定義の雛形
+#
+# このファイルが utakata の check / apply / feature add が使う唯一の機械可読定義。
+# 書き方の実例は arches/clean_architecture/arch_definition.yaml を参照。
+
+# 一意な ID(ディレクトリ名と一致させる。snake_case)
+id: my_architecture
+
+# 表示名
+displayName: "My Architecture (N-layer)"
+
+# 違反時に CLI が案内するガイドのパス(このディレクトリからの相対)
+guides_path: "principles"
+
+# コアモジュール(lib/core/ 配下。utakata apply --scope core が生成)
+core_modules: []
+#  - id: routing
+#    path: "lib/core/routing"
+#    displayName: "routing/"
+
+# レイヤー定義(lib/features/{permission}/{feature}/ 配下に生成される)
+layers: []
+#  - name: 1_domain          # レイヤーのディレクトリ名(番号 prefix 推奨)
+#    dirs:                   # レイヤー内に生成するサブディレクトリ
+#      - 1_entities
+#      - 2_repositories
+
+# 命名規則(utakata check が検証する)
+naming_rules: []
+#  - target_dir: "1_domain/1_entities"   # 対象ディレクトリ(パス末尾一致)
+#    pattern: "^.+_entity\\.dart$"       # ファイル名の正規表現
+#    description: "{name}_entity.dart"   # 人間向けの説明
+
+# レイヤーガイド(utakata guide list/show が表示する)
+guides: []
+#  - layer_path: "1_domain/1_entities"
+#    title: "Entity 実装ガイド"
+#    detail_content_path: "layers/features/1_domain/1_entities/GUIDE.md"
