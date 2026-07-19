@@ -1,6 +1,6 @@
 # utakata_arch_lib
 
-**[utakata](https://github.com/utakata-code/utakata)** CLI が参照するアーキテクチャナレッジの公式リポジトリ。
+**[utakata](https://github.com/utakata-code/utakata)** code が参照するアーキテクチャナレッジの公式リポジトリ。
 
 アーキテクチャの知識(絶対遵守ルール・レイヤーガイド・AI スキル)をプロジェクトから分離して
 一元管理し、utakata がこれを参照・同梱・フェッチする。
