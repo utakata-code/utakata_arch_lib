@@ -24,10 +24,15 @@ arches/<arch_id>/
 └── skills/                # このアーキテクチャ専用の Claude Code SKILL
 ```
 
-## utakata からの利用
+## utakata からの利用(v1.4.0 以降)
 
-- **デフォルト**: utakata パッケージはこのリポジトリの内容をリリース時に同梱する。
-  通常の利用でネットワークアクセスは発生しない。
+- **同梱されるもの**: utakata パッケージには実行時必須の `arch_definition.yaml` と
+  `skills/` だけが同梱される(リリース時に `tool/sync_arch_lib.dart` で同期)。
+  構造コマンド(`create`/`apply`/`check` 等)はこれだけで完結し、オフラインで動作する。
+- **読み物(layers/ principles/ dependencies/)**: 同梱されない。ガイドを初めて
+  参照した時に、このリポジトリの**バージョン固定タグ**(CLI 側の
+  `KnowledgeRepository.defaultRef` 定数が指す)から自動フェッチされ、
+  `~/.utakata/cache/` にキャッシュされる。`utakata arch get` で事前取得も可能。
 - **オーバーライド(オプトイン)**: 社内標準や独自アーキテクチャを使う場合は、
   同じ構造のリポジトリを作り、プロジェクトの `utakata.yaml` に指定する:
 
@@ -40,6 +45,39 @@ project:
 
 取得したコミット SHA は `utakata.lock` に固定され、`utakata arch get --update` で
 明示的に更新するまで変わらない。
+
+## リリース手順(メンテナ向け)
+
+CLI は **main を追従しない**。既定ユーザーに届くのは常に「CLI に埋め込まれた
+固定タグ」の内容であり、このリポジトリ側の変更が過去の CLI を壊さないための
+仕組みなので、崩さないこと。
+
+### 読み物(ガイド・principles・dependencies)だけを更新した場合
+
+1. main へマージし、新しいタグを打つ(例: `v1.1.0`)
+2. **既定ユーザーへ届けるには**: utakata CLI 側の
+   `lib/src/1_domain/2_repositories/knowledge_repository.dart` の
+   `defaultRef` 定数を新タグに更新し、CLI をパッチリリースする
+   (バンドル再同期は不要 — 読み物は同梱されていないため)
+3. リリースを待たずに使いたいユーザーは、`utakata.yaml` の `knowledge_repo` に
+   新タグを明示して `utakata arch get` すればよい
+
+### `arch_definition.yaml` や `skills/` を更新した場合
+
+これらは **CLI に同梱される**ため、タグだけでは既定ユーザーに届かない:
+
+1. main へマージし、新しいタグを打つ
+2. utakata CLI 側で `dart run tool/sync_arch_lib.dart <このリポジトリのパス>` を
+   実行してバンドルを再生成し、`defaultRef` も新タグへ更新して CLI をリリースする
+
+### 互換性の約束(CLI 側の取得処理が依存している)
+
+- ルートは `arches/<arch_id>/` 構造を維持する(改名しない)
+- `_` / `.` で始まるトップレベルディレクトリ(`_starter` 等)は取得対象外
+- `arch_definition.yaml` の `detail_content_path` は
+  アーキテクチャディレクトリからの相対パス(`layers/...`)で書く
+  (CLI が取得時に `architectures/<id>/...` へ書き換える)
+- 一度公開したタグは動かさない(SHA キャッシュの前提)
 
 ## ライセンス
 
