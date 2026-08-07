@@ -841,7 +841,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../1_models/user_db_model.dart';
 
 // ✅ 例外クラス
-import '../exceptions/local_data_source_exceptions.dart';
+import 'exceptions/local_data_source_exceptions.dart';
 ```
 
 ### 禁止されるimport

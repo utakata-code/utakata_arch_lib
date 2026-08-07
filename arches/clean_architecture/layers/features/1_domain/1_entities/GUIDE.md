@@ -199,7 +199,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 // ✅ 同一層内の他のエンティティ
-import '../other_entity.dart';
+import 'other_entity.dart';
 ```
 
 ### 禁止されるimport

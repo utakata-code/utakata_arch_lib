@@ -538,12 +538,11 @@ import '../../../shared/providers/network_providers.dart';
 // ❌ プレゼンテーション層
 import '../../4_presentation/pages/user_page.dart';
 
-// ❌ 状態クラス（Providerは状態を持たない）
-import '../1_states/user_state.dart';
-
-// ❌ Notifierクラス（Providerは状態管理しない）
-import '../3_notifiers/user_notifier.dart';
 ```
+
+※ DI 定義（composition root）の性質上、Notifier や状態クラスの import 自体は
+許可されます（NotifierProvider の宣言に型参照が必要なため）。ただし Provider
+内に状態や画面ロジックを書くことは引き続き禁止です。
 
 ## テスト指針
 

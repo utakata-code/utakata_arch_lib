@@ -28,7 +28,7 @@ applyTo: 'lib/features/**/2_infrastructure/1_models/**'
 ```dart
 // models/user_model.dart
 import 'package:json_annotation/json_annotation.dart';
-import '../1_entities/user_entity.dart';
+import '../../1_domain/1_entities/user_entity.dart';
 
 part 'user_model.g.dart';
 
