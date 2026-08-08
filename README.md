@@ -17,19 +17,20 @@
 
 ```
 arches/<arch_id>/
-├── arch_definition.yaml   # CLI が読む唯一の機械可読定義(レイヤー・命名規則・ガイド)
+├── arch_definition.yaml   # 構造の機械可読定義(レイヤー・命名規則・層間依存グラフ・ガイド要約)
 ├── principles/            # 絶対遵守ルール(アーキテクチャ概要・構造と命名・協働ルール)
 ├── layers/                # レイヤーごとの GUIDE.md(実装ガイド)
-├── dependencies/          # 推奨パッケージ
+├── dependencies/          # 外部依存の正: *.yaml(バージョン + 配置宣言)と *.md(解説)
 └── skills/                # このアーキテクチャ専用の Claude Code SKILL
 ```
 
 ## utakata からの利用(v1.4.0 以降)
 
-- **同梱されるもの**: utakata パッケージには実行時必須の `arch_definition.yaml` と
-  `skills/` だけが同梱される(リリース時に `tool/sync_arch_lib.dart` で同期)。
-  構造コマンド(`create`/`apply`/`check` 等)はこれだけで完結し、オフラインで動作する。
-- **読み物(layers/ principles/ dependencies/)**: 同梱されない。ガイドを初めて
+- **同梱されるもの**: utakata パッケージには実行時必須の `arch_definition.yaml`・
+  `skills/`・`dependencies/*.yaml` が同梱される(リリース時に
+  `tool/sync_arch_lib.dart` で同期)。構造コマンド(`create`/`apply`/`check`/
+  `imports` 等)はこれだけで完結し、オフラインで動作する。
+- **読み物(layers/ principles/ dependencies/*.md)**: 同梱されない。ガイドを初めて
   参照した時に、このリポジトリの**バージョン固定タグ**(CLI 側の
   `KnowledgeRepository.defaultRef` 定数が指す)から自動フェッチされ、
   `~/.utakata/cache/` にキャッシュされる。`utakata arch get` で事前取得も可能。
@@ -62,7 +63,7 @@ CLI は **main を追従しない**。既定ユーザーに届くのは常に「
 3. リリースを待たずに使いたいユーザーは、`utakata.yaml` の `knowledge_repo` に
    新タグを明示して `utakata arch get` すればよい
 
-### `arch_definition.yaml` や `skills/` を更新した場合
+### `arch_definition.yaml` / `skills/` / `dependencies/*.yaml` を更新した場合
 
 これらは **CLI に同梱される**ため、タグだけでは既定ユーザーに届かない:
 

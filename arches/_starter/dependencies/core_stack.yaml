@@ -1,0 +1,21 @@
+# 外部依存の正(バージョン + 配置宣言)
+#
+# `utakata create` がこのファイルから初期 pubspec.yaml を生成し、
+# `utakata imports` が layers:(配置宣言)を検証する。
+#
+# layers の意味:
+#   - キー省略        → 配置制約なし(どの層でも import 可)
+#   - layers: []      → どの層でも import しない(ビルド時のみ必要な依存)
+#   - layers: [層パス] → その層でのみ import 可
+# ここに宣言の無いパッケージは utakata imports では論じない(すべて許可)。
+
+dependencies: {}
+#  flutter:
+#    sdk: flutter
+#    layers: [3_view]
+#  dio:
+#    version: ^5.7.0
+#    layers: [1_model/3_services]
+
+dev_dependencies: {}
+#  build_runner: ^2.4.15

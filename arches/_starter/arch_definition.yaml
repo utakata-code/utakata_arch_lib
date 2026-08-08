@@ -27,12 +27,36 @@ layers: []
 
 # 命名規則(utakata check が検証する)
 naming_rules: []
-#  - target_dir: "1_domain/1_entities"   # 対象ディレクトリ(パス末尾一致)
-#    pattern: "^.+_entity\\.dart$"       # ファイル名の正規表現
-#    description: "{name}_entity.dart"   # 人間向けの説明
+#  - dir_pattern: "1_domain/1_entities"     # 対象ディレクトリ(パスセグメント末尾一致)
+#    file_pattern: "^.+_entity\\.dart$"     # ファイル名の正規表現
+#    description: "{name}_entity.dart"      # 人間向けの説明(命名が決定的なら
+#                                           # apply/expand がファイル名の導出にも使う)
+
+# import 監査規則(utakata imports が検証する)
+#   layers: 層間依存グラフ。「この層はこの層たちを見てよい」の一意な宣言
+#           (自層は常に許可。層に属さないパスは監査対象外)
+#   dirs  : 層既定より絞りたいディレクトリだけ上書きする細則
+# 外部パッケージの制約は dependencies/core_stack.yaml の layers:(配置宣言)で書く。
+import_rules:
+  exclude:
+    - "**.g.dart"
+    - "**.freezed.dart"
+  layers: {}
+#  layers:
+#    1_domain: []                     # 何にも依存しない
+#    2_infrastructure: [1_domain]
+#  dirs:
+#    - dir_pattern: "1_domain/1_entities"
+#      allow: ["1_domain/exceptions"]
 
 # レイヤーガイド(utakata guide list/show が表示する)
+# apply_to / detail_content_path / naming_pattern は規約から導出されるため
+# 通常は書かない(layer_path + title + do/dont だけでよい):
+#   detail_content_path = layers/features/<layer_path>/GUIDE.md
 guides: []
 #  - layer_path: "1_domain/1_entities"
 #    title: "Entity 実装ガイド"
-#    detail_content_path: "layers/features/1_domain/1_entities/GUIDE.md"
+#    do:
+#      - "ビジネスオブジェクトの定義"
+#    dont:
+#      - "UI・IO への依存"
